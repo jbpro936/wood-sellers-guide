@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn Your Fallen Trees Into Cash - NatureTools</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1E3A0F 0%, #2D5016 80%);
+            color: white;
+            padding: 40px 40px 30px;
+            text-align: left;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            height: 45px;
+        }
+
+        .header-badge {
+            background: #D4A500;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .header h1 .highlight {
+            color: #9ab88a;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+            font-weight: 400;
+            max-width: 500px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #9ab88a;
+        }
+
+        .stat-num.gold {
+            color: #D4A500;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        /* Value Prop */
+        .value-prop {
+            background: #1a1a1a;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .value-prop .icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #666;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .value-prop p {
+            font-size: 15px;
+            color: #D4A500;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Section */
+        .section {
+            padding: 25px 40px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2D5016;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #4A7C23;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title.brown {
+            color: #8B4513;
+            border-bottom-color: #A0522D;
+        }
+
+        /* Wood Grid */
+        .wood-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .wood-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .wood-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .wood-card.jackpot {
+            border: 2px solid #D4A500;
+            position: relative;
+        }
+
+        .wood-card.jackpot::before {
+            content: '💰 JACKPOT';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #D4A500;
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .wood-swatch {
+            height: 70px;
+            position: relative;
+        }
+
+        .wood-info {
+            padding: 10px;
+        }
+
+        .wood-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .wood-id {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .wood-price {
+            background: #2D5016;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .wood-price.premium {
+            background: #D4A500;
+        }
+
+        .wood-price.blurred {
+            filter: blur(4px);
+            user-select: none;
+        }
+
+        /* Blur all prices except preview samples */
+        .wood-card:not(.preview) .wood-price {
+            filter: blur(3px);
+            user-select: none;
+            opacity: 0.7;
+        }
+
+        .blur-notice {
+            text-align: center;
+            padding: 15px;
+            background: #FFF8E7;
+            border: 1px dashed #D4A500;
+            margin: 15px 40px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #5a4a00;
+        }
+
+        .wood-uses {
+            font-size: 9px;
+            color: #888;
+        }
+
+        /* Color swatches for each wood */
+        .swatch-black-walnut { background: url('Tree%20Type/black_walnut_grain.jpg') center center; background-size: cover; }
+        .swatch-white-oak { background: url('Tree%20Type/White_oak_wood.jpeg') center center; background-size: cover; }
+        .swatch-red-oak { background: url('Tree%20Type/Red_oak_wood.jpg') center center; background-size: cover; }
+        .swatch-hard-maple { background: linear-gradient(135deg, #f0e6d2 0%, #e8dcc4 50%, #f5edd8 100%); }
+        .swatch-cherry { background: linear-gradient(135deg, #8b4a3a 0%, #a05a4a 50%, #7a3a2a 100%); }
+        .swatch-ash { background: linear-gradient(135deg, #d4c4a8 0%, #e0d0b8 50%, #c8b898 100%); }
+        .swatch-hickory { background: linear-gradient(135deg, #c4a078 0%, #d4b088 50%, #b49068 100%); }
+        .swatch-soft-maple { background: linear-gradient(135deg, #e8d8c8 0%, #f0e0d0 50%, #e0d0c0 100%); }
+        .swatch-poplar { background: linear-gradient(135deg, #a8b890 0%, #b8c8a0 50%, #98a880 100%); }
+        .swatch-western-cedar { background: url('Tree%20Type/Western_red_cedar_wood.webp') center center; background-size: cover; }
+        .swatch-eastern-cedar { background: linear-gradient(135deg, #8b3a4a 0%, #a04a5a 50%, #7b2a3a 100%); }
+        .swatch-douglas-fir { background: url('Tree%20Type/Douglas_fir_wood.jpg') center center; background-size: cover; }
+        .swatch-sitka-spruce { background: url('Tree%20Type/Sitka_spruce_wood.jpeg') center center; background-size: cover; }
+        .swatch-white-pine { background: url('Tree%20Type/Eastern_white_pine_wood.webp') center center; background-size: cover; }
+        .swatch-ponderosa-pine { background: linear-gradient(135deg, #e8d098 0%, #f0d8a0 50%, #e0c890 100%); }
+        .swatch-hemlock { background: linear-gradient(135deg, #d8c8a8 0%, #e0d0b0 50%, #d0c0a0 100%); }
+
+        /* Milling Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .tip-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #4A7C23;
+        }
+
+        .tip-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #2D5016;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tip-card p {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Where to Sell */
+        .sell-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .sell-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .sell-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .sell-card ul {
+            font-size: 11px;
+            color: #555;
+            padding-left: 16px;
+        }
+
+        .sell-card li {
+            margin-bottom: 4px;
+        }
+
+        /* Quick Reference Table */
+        .quick-ref {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            margin-top: 15px;
+        }
+
+        .quick-ref th {
+            background: #2D5016;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .quick-ref td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .quick-ref tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #2D5016 0%, #4A7C23 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .cta h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #2D5016;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: #999;
+            padding: 15px 40px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: #4A7C23;
+        }
+
+        /* Email Opt-in Box */
+        .optin-box {
+            background: linear-gradient(135deg, #1E3A0F 0%, #2D5016 100%);
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .optin-box h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .optin-sub {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .optin-form {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .optin-form input[type="email"] {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .optin-form button {
+            background: #D4A500;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .optin-form button:hover {
+            background: #b8900a;
+        }
+
+        .optin-micro {
+            color: rgba(255,255,255,0.6);
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* Who This Is For */
+        .who-for {
+            background: #f0f7e6;
+            padding: 12px 40px;
+            text-align: center;
+            border-bottom: 1px solid #d4e8c4;
+        }
+
+        .who-for p {
+            font-size: 13px;
+            color: #2D5016;
+        }
+
+        /* Mid-page opt-in */
+        .mid-optin {
+            background: #FFF8E7;
+            border: 2px dashed #D4A500;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 40px;
+            text-align: center;
+        }
+
+        .mid-optin h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #5a4a00;
+            margin-bottom: 10px;
+        }
+
+        .mid-optin .optin-form {
+            max-width: 400px;
+        }
+
+        .mid-optin .optin-form button {
+            background: #2D5016;
+        }
+
+        /* Price context */
+        .price-context {
+            background: #f8f9fa;
+            padding: 10px 40px;
+            font-size: 11px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        .price-movers {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .price-movers span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; }
+            .wood-card:hover { transform: none; box-shadow: none; }
+            .optin-box, .mid-optin { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <img class="logo" src="data:image/png;base64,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" alt="NatureTools">
+                <span class="header-badge">FREE GUIDE</span>
+            </div>
+            <h1>Turn Your Fallen Trees<br>Into <span class="highlight">Cash</span></h1>
+            <p class="subtitle">The complete guide to identifying, pricing, and selling lumber from fallen trees in North America.</p>
+            <div class="stats-bar">
+                <div class="stat"><span class="stat-num">16</span><span class="stat-label">WOOD SPECIES</span></div>
+                <div class="stat"><span class="stat-num">2026</span><span class="stat-label">MARKET PRICES</span></div>
+                <div class="stat"><span class="stat-num gold">$100-5K+</span><span class="stat-label">PER TREE POTENTIAL</span></div>
+            </div>
+        </div>
+
+        <!-- Email Opt-in (Above Fold) -->
+        <div class="optin-box">
+            <div class="optin-content">
+                <h2>📄 Get the Free Wood Value Guide</h2>
+                <p class="optin-sub">All 16 species • Full pricing • ID photos • Selling tips</p>
+                <form class="optin-form" action="https://formspree.io/f/xvzbkqye" method="POST">
+                    <input type="email" name="email" placeholder="Your email address" required>
+                    <input type="hidden" name="_subject" value="New Wood Guide Download">
+                    <input type="hidden" name="_next" value="Wood_Sellers_Guide_Pro.pdf">
+                    <button type="submit">Send Me the Guide →</button>
+                </form>
+                <p class="optin-micro">PDF delivered instantly. Unsubscribe anytime. <strong>500+ downloads</strong></p>
+            </div>
+        </div>
+
+        <!-- Value Prop -->
+        <div class="value-prop">
+            <img src="data:image/png;base64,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" alt="NatureTools" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px;">
+            <p>That fallen tree could be worth thousands — sell the log, or mill it yourself for 3x more. Either way, this guide shows you what you've got.</p>
+        </div>
+
+        <!-- Hardwoods Section -->
+        <div class="section">
+            <h2 class="section-title">🌳 HARDWOODS — Preview (3 of 9)</h2>
+            <div class="wood-grid">
+                <!-- Black Walnut (preview - price visible) -->
+                <div class="wood-card jackpot preview">
+                    <div class="wood-swatch swatch-black-walnut"></div>
+                    <div class="wood-info">
+                        <div class="wood-name">Black Walnut</div>
+                        <div class="wood-id">Dark bark, diamond ridges. Chocolate-brown wood, straight grain.</div>
+                        <span class="wood-price premium">$10-16/bf</span>
+                        <div class="wood-uses">Furniture, gunstocks, veneer</div>
+                    </div>
+                </div>
+
+                <!-- White Oak -->
+                <div class="wood-card jackpot">
+                    <div class="wood-swatch swatch-white-oak"></div>
+                    <div class="wood-info">
+                        <div class="wood-name">White Oak</div>
+                        <div class="wood-id">Pale gray blocky bark. Prominent rays/flecks, tyloses clog pores.</div>
+                        <span class="wood-price premium">$6-10/bf</span>
+                        <div class="wood-uses">Barrels, boats, furniture</div>
+                    </div>
+                </div>
+
+                <!-- Red Oak -->
+                <div class="wood-card">
+                    <div class="wood-swatch swatch-red-oak"></div>
+                    <div class="wood-info">
+                        <div class="wood-name">Red Oak</div>
+                        <div class="wood-id">Gray-brown furrowed bark. Pinkish-red, coarse open grain.</div>
+                        <span class="wood-price">$3.50-7/bf</span>
+                        <div class="wood-uses">Furniture, cabinets, flooring</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Softwoods Section -->
+        <div class="section" style="background: #faf8f5;">
+            <h2 class="section-title brown">🌲 SOFTWOODS — Preview (3 of 7)</h2>
+            <div class="wood-grid">
+                <!-- Western Red Cedar -->
+                <div class="wood-card jackpot">
+                    <div class="wood-swatch swatch-western-cedar"></div>
+                    <div class="wood-info">
+                        <div class="wood-name">Western Red Cedar</div>
+                        <div class="wood-id">Fibrous red bark, cedar aroma. Reddish-brown, straight grain.</div>
+                        <span class="wood-price premium">$3-7/bf</span>
+                        <div class="wood-uses">Siding, decks, fencing</div>
+                    </div>
+                </div>
+
+                <!-- Douglas Fir -->
+                <div class="wood-card">
+                    <div class="wood-swatch swatch-douglas-fir"></div>
+                    <div class="wood-info">
+                        <div class="wood-name">Douglas Fir</div>
+                        <div class="wood-id">Thick furrowed gray bark. Yellow-brown, prominent grain.</div>
+                        <span class="wood-price">$1.75-4.50/bf</span>
+                        <div class="wood-uses">Framing, beams, decks</div>
+                    </div>
+                </div>
+
+                <!-- Eastern White Pine -->
+                <div class="wood-card">
+                    <div class="wood-swatch swatch-white-pine"></div>
+                    <div class="wood-info">
+                        <div class="wood-name">Eastern White Pine</div>
+                        <div class="wood-id">Gray-brown flat plates. Pale cream, subtle grain.</div>
+                        <span class="wood-price">$1.25-4/bf</span>
+                        <div class="wood-uses">Trim, paneling, furniture</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blur Notice -->
+        <div class="blur-notice">
+            🔓 <strong>Get all 16 species prices</strong> — Download the free PDF to unlock the full pricing guide
+        </div>
+
+        <!-- CTA -->
+        <div class="cta">
+            <h3>🔓 Unlock All 16 Species + Pricing</h3>
+            <p>Get the printable PDF with full ID photos, current prices, and where to sell.</p>
+            <form class="optin-form" action="#" method="POST" style="margin-bottom: 30px;">
+                <input type="email" name="email" placeholder="Your email address" required>
+                    <input type="hidden" name="_subject" value="New Wood Guide Download">
+                    <input type="hidden" name="_next" value="Wood_Sellers_Guide_Pro.pdf">
+                <button type="submit">Send Me the Guide →</button>
+            </form>
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; margin-top: 10px;">
+                <p style="font-size: 13px; opacity: 0.8; margin-bottom: 8px;">💡 <strong>Pro tip:</strong> Milling your wood yourself = 3x more profit</p>
+                <a href="https://naturetools.com" class="cta-button" style="border: 3px solid #D4A500;">See How with ClampMill →</a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Built by NatureTools</strong> — makers of the ClampMill portable sawmill<br>
+            Pricing sources: Lumber industry data, mill surveys, marketplace analysis • Updated: 2026<br>
+            © 2026 NatureTools — <a href="https://naturetools.com">naturetools.com</a></p>
+        </div>
+    </div>
+</body>
+</html>
