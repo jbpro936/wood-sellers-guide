@@ -572,10 +572,8 @@
             <div class="optin-content">
                 <h2>📄 Get the Free Wood Value Guide</h2>
                 <p class="optin-sub">All 16 species • Full pricing • ID photos • Selling tips</p>
-                <form class="optin-form" action="https://formspree.io/f/xvzbkqye" method="POST">
+                <form class="optin-form" id="main-form">
                     <input type="email" name="email" placeholder="Your email address" required>
-                    <input type="hidden" name="_subject" value="New Wood Guide Download">
-                    <input type="hidden" name="_next" value="Wood_Sellers_Guide_Pro.pdf">
                     <button type="submit">Send Me the Guide →</button>
                 </form>
                 <p class="optin-micro">PDF delivered instantly. Unsubscribe anytime. <strong>500+ downloads</strong></p>
@@ -676,10 +674,8 @@
         <div class="cta">
             <h3>🔓 Unlock All 16 Species + Pricing</h3>
             <p>Get the printable PDF with full ID photos, current prices, and where to sell.</p>
-            <form class="optin-form" action="#" method="POST" style="margin-bottom: 30px;">
+            <form class="optin-form" id="bottom-form" style="margin-bottom: 30px;">
                 <input type="email" name="email" placeholder="Your email address" required>
-                    <input type="hidden" name="_subject" value="New Wood Guide Download">
-                    <input type="hidden" name="_next" value="Wood_Sellers_Guide_Pro.pdf">
                 <button type="submit">Send Me the Guide →</button>
             </form>
             <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; margin-top: 10px;">
@@ -695,5 +691,44 @@
             © 2026 NatureTools — <a href="https://naturetools.com">naturetools.com</a></p>
         </div>
     </div>
+
+    <script>
+        // Handle form submissions - send to Formspree then redirect to PDF
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const email = form.querySelector('input[name="email"]').value;
+            const button = form.querySelector('button');
+
+            // Disable button and show loading
+            button.disabled = true;
+            button.textContent = 'Sending...';
+
+            // Submit to Formspree
+            fetch('https://formspree.io/f/xvzbkqye', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    _subject: 'New Wood Guide Download'
+                })
+            })
+            .then(response => {
+                // Redirect to PDF regardless of response
+                window.location.href = 'Wood_Sellers_Guide_Pro.pdf';
+            })
+            .catch(error => {
+                // Still redirect to PDF even if there's an error
+                window.location.href = 'Wood_Sellers_Guide_Pro.pdf';
+            });
+        }
+
+        // Attach to both forms
+        document.getElementById('main-form').addEventListener('submit', handleFormSubmit);
+        document.getElementById('bottom-form').addEventListener('submit', handleFormSubmit);
+    </script>
 </body>
 </html>
